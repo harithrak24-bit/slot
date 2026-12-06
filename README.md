@@ -25,8 +25,44 @@ Execute the program using runserver command.
 
 ## PROGRAM
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slot Timetable</title>
+    <style>
+        table { border-collapse: collapse; width: 80%; margin: 20px auto; }
+        th, td { border: 1px solid black; padding: 8px; text-align: center; }
+        th { background-color: #4CAF50; color: white; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">My Slot Timetable</h2>
+    <table>
+        <tr>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Subject</th>
+            <th>Faculty</th>
+        </tr>
+        {% for s in slots %}
+        <tr>
+            <td>{{ s.day }}</td>
+            <td>{{ s.start_time }}</td>
+            <td>{{ s.end_time }}</td>
+            <td>{{ s.subject_name }}</td>
+            <td>{{ s.faculty_name }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No records found</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
 
 ## OUTPUT
+
+<img width="1920" height="1080" alt="Screenshot (54)" src="https://github.com/user-attachments/assets/ab1ad32b-0193-4a51-93d3-18e1650bb4df" />
 
 
 ## RESULT
